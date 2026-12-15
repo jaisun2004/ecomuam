@@ -8,3 +8,7 @@
 ## Screen logic document (Sep 14)
 
 - [x] Wrote screen-logic.md (every screen, plain language, delivered)
+
+## Campaign Manager save flow (Dec 15)
+- [x] Sidebar permanently open
+- [x] Save instead of approval, level-wise actions, change dialog, inline editing, keywords table, upload changes, changes history
