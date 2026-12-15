@@ -1115,7 +1115,7 @@ const CampaignView: React.FC = () => {
         <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl border bg-surface-1 border-subtle shadow-lg flex items-center gap-3"
           style={{ boxShadow: "0 8px 30px rgba(0,0,0,0.4)" }}>
           <span className="text-xs text-foreground">{undoToast}</span>
-          <button onClick={() => setUndoToast(null)} className="text-xs font-medium" style={{ color: "#A78BFA" }}>Undo</button>
+          <button onClick={() => setUndoToast(null)} className="text-xs font-medium" style={{ color: "hsl(var(--primary))" }}>Undo</button>
         </div>
       )}
 
@@ -1152,7 +1152,7 @@ const CampaignView: React.FC = () => {
           </p>
           <div className="flex items-center gap-2 mt-2">
             <span className="text-[10px] flex gap-0.5">{confidencePips(4)}</span>
-            <button onClick={() => { showUndoToast("Bid boost applied"); g.setContextFilter(null); }} className="px-3 py-1.5 rounded-lg text-[11px] font-medium text-white" style={{ backgroundColor: "#A78BFA" }}>
+            <button onClick={() => { showUndoToast("Bid boost applied"); g.setContextFilter(null); }} className="px-3 py-1.5 rounded-lg text-[11px] font-medium text-white" style={{ backgroundColor: "hsl(var(--primary))" }}>
               Apply bid boost
             </button>
           </div>
@@ -1166,7 +1166,7 @@ const CampaignView: React.FC = () => {
           <p className="text-[11px] text-muted-foreground mt-1">
             Keywords: {g.contextFilter.params.keywords?.replace(/,/g, ", ")}
           </p>
-          <button onClick={() => { showUndoToast("Bid increase applied"); g.setContextFilter(null); }} className="mt-2 px-3 py-1.5 rounded-lg text-[11px] font-medium text-white" style={{ backgroundColor: "#A78BFA" }}>
+          <button onClick={() => { showUndoToast("Bid increase applied"); g.setContextFilter(null); }} className="mt-2 px-3 py-1.5 rounded-lg text-[11px] font-medium text-white" style={{ backgroundColor: "hsl(var(--primary))" }}>
             Increase bids on these keywords
           </button>
         </div>
@@ -1181,7 +1181,7 @@ const CampaignView: React.FC = () => {
           </p>
           <div className="flex items-center gap-2 mt-2">
             <span className="text-[10px] flex gap-0.5">{confidencePips(4)}</span>
-            <button onClick={() => { showUndoToast("Campaign created"); g.setContextFilter(null); }} className="px-3 py-1.5 rounded-lg text-[11px] font-medium text-white" style={{ backgroundColor: "#A78BFA" }}>
+            <button onClick={() => { showUndoToast("Campaign created"); g.setContextFilter(null); }} className="px-3 py-1.5 rounded-lg text-[11px] font-medium text-white" style={{ backgroundColor: "hsl(var(--primary))" }}>
               Create campaign
             </button>
           </div>
@@ -1197,7 +1197,7 @@ const CampaignView: React.FC = () => {
           </p>
           <div className="flex items-center gap-2 mt-2">
             <span className="text-[10px] flex gap-0.5">{confidencePips(3)}</span>
-            <button onClick={() => { showUndoToast("Campaigns queued"); g.setContextFilter(null); }} className="px-3 py-1.5 rounded-lg text-[11px] font-medium text-white" style={{ backgroundColor: "#A78BFA" }}>
+            <button onClick={() => { showUndoToast("Campaigns queued"); g.setContextFilter(null); }} className="px-3 py-1.5 rounded-lg text-[11px] font-medium text-white" style={{ backgroundColor: "hsl(var(--primary))" }}>
               Fill gaps
             </button>
           </div>
@@ -1211,7 +1211,7 @@ const CampaignView: React.FC = () => {
           <p className="text-[11px] text-muted-foreground mt-1">
             Defensive bid response recommended for affected keywords.
           </p>
-          <button onClick={() => { showUndoToast("Defensive bid response applied"); g.setContextFilter(null); }} className="mt-2 px-3 py-1.5 rounded-lg text-[11px] font-medium text-white" style={{ backgroundColor: "#A78BFA" }}>
+          <button onClick={() => { showUndoToast("Defensive bid response applied"); g.setContextFilter(null); }} className="mt-2 px-3 py-1.5 rounded-lg text-[11px] font-medium text-white" style={{ backgroundColor: "hsl(var(--primary))" }}>
             Defensive bid response
           </button>
         </div>
@@ -1251,12 +1251,12 @@ const CampaignView: React.FC = () => {
         <div className="p-4 flex items-center justify-between border-b border-subtle">
           <h3 className="text-sm font-medium text-foreground">Today's actions</h3>
           <div className="flex items-center gap-3">
-            <span className="font-mono text-[10px] px-2 py-0.5 rounded-full" style={{ backgroundColor: "rgba(167,139,250,0.15)", color: "#A78BFA" }}>
+            <span className="font-mono text-[10px] px-2 py-0.5 rounded-full" style={{ backgroundColor: "hsl(var(--primary) / 0.15)", color: "hsl(var(--primary))" }}>
               {pendingCount} pending
             </span>
             <button
               onClick={() => { showUndoToast("All safe actions saved"); }}
-              className="px-3 py-1.5 rounded-lg text-[11px] font-medium text-white" style={{ backgroundColor: "#A78BFA" }}
+              className="px-3 py-1.5 rounded-lg text-[11px] font-medium text-white" style={{ backgroundColor: "hsl(var(--primary))" }}
             >
               Save all safe
             </button>
@@ -1265,10 +1265,10 @@ const CampaignView: React.FC = () => {
 
         {/* Batch save bar */}
         {selectedCount > 0 && (
-          <div className="px-4 py-2 border-b border-subtle flex items-center gap-3" style={{ backgroundColor: "rgba(167,139,250,0.05)" }}>
+          <div className="px-4 py-2 border-b border-subtle flex items-center gap-3" style={{ backgroundColor: "hsl(var(--primary) / 0.05)" }}>
             <span className="text-xs text-foreground">{selectedCount} actions selected</span>
             <button onClick={() => setSelectedDigest({})} className="text-[11px] border rounded-lg px-2 py-1" style={{ borderColor: "hsl(220,13%,91%)", color: "hsl(220,10%,46%)" }}>Clear</button>
-            <button onClick={() => { setSelectedDigest({}); showUndoToast(`${selectedCount} actions applied`); }} className="px-3 py-1.5 rounded-lg text-[11px] font-medium text-white" style={{ backgroundColor: "#A78BFA" }}>
+            <button onClick={() => { setSelectedDigest({}); showUndoToast(`${selectedCount} actions applied`); }} className="px-3 py-1.5 rounded-lg text-[11px] font-medium text-white" style={{ backgroundColor: "hsl(var(--primary))" }}>
               Apply selected
             </button>
           </div>
@@ -1316,7 +1316,7 @@ const CampaignView: React.FC = () => {
               ) : (
                 <>
                   <button onClick={() => { setDismissedDigest(p => ({ ...p, [d.id]: true })); showUndoToast(`${d.insight} applied`); }}
-                    className="px-2 py-1.5 rounded-lg text-[10px] font-medium text-white flex-shrink-0" style={{ backgroundColor: "#A78BFA" }}>
+                    className="px-2 py-1.5 rounded-lg text-[10px] font-medium text-white flex-shrink-0" style={{ backgroundColor: "hsl(var(--primary))" }}>
                     Apply
                   </button>
                   <button className="px-2 py-1 rounded-lg text-[10px] font-medium border flex-shrink-0" style={{ borderColor: "hsl(220,13%,91%)", color: "hsl(220,10%,46%)" }}>

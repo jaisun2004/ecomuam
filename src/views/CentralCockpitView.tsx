@@ -56,7 +56,7 @@ type CampaignFlag = {
 };
 
 const COLORS = {
-  primary: "#5B2D8E",
+  primary: "#55009F",
   accent: "#4F7FFF",
   amber: "#F5A623",
 };

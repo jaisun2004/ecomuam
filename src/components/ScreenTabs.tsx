@@ -24,8 +24,8 @@ const ScreenTabs: React.FC<ScreenTabsProps> = ({
           onClick={() => onTabChange(tab.key)}
           className="pb-2.5 text-[13px] font-medium transition-colors relative"
           style={{
-            color: activeTab === tab.key ? "hsl(270,60%,42%)" : "hsl(220,10%,46%)",
-            borderBottom: activeTab === tab.key ? "2px solid hsl(270,60%,42%)" : "2px solid transparent",
+            color: activeTab === tab.key ? "hsl(var(--primary))" : "hsl(220,10%,46%)",
+            borderBottom: activeTab === tab.key ? "2px solid hsl(var(--primary))" : "2px solid transparent",
           }}
           onMouseEnter={(e) => {
             if (activeTab !== tab.key) e.currentTarget.style.color = "hsl(220,20%,15%)";

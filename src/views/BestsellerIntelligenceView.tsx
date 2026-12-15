@@ -38,7 +38,7 @@ type CompetitorBrand = {
 };
 
 const competitorBrands: CompetitorBrand[] = [
-  { name: "Our SKU", isUs: true, color: "hsl(270,60%,42%)", currentRank: 4, startRank: 9, organicRank: 5, sponsoredRank: 3 },
+  { name: "Our SKU", isUs: true, color: "hsl(var(--primary))", currentRank: 4, startRank: 9, organicRank: 5, sponsoredRank: 3 },
   { name: "Parle Bourbon", color: "hsl(0,70%,55%)", currentRank: 2, startRank: 3, organicRank: 3, sponsoredRank: 2 },
   { name: "Britannia Premium", color: "hsl(195,70%,45%)", currentRank: 6, startRank: 4, organicRank: 4, sponsoredRank: 5 },
   { name: "Britannia Hide & Seek", color: "hsl(35,85%,50%)", currentRank: 8, startRank: 7, organicRank: 9, sponsoredRank: 7 },
@@ -450,8 +450,8 @@ const OverviewTab: React.FC<{ platform: string; sku: string }> = ({ platform, sk
                   reversed
                   domain={[1, "dataMax + 2"]}
                   tick={{ fontSize: 10 }}
-                  stroke="hsl(270,60%,42%)"
-                  label={{ value: "Rank (#1 top)", angle: -90, position: "insideLeft", fontSize: 10, fill: "hsl(270,60%,42%)" }}
+                  stroke="hsl(var(--primary))"
+                  label={{ value: "Rank (#1 top)", angle: -90, position: "insideLeft", fontSize: 10, fill: "hsl(var(--primary))" }}
                 />
                 <YAxis
                   yAxisId="vol"
@@ -650,7 +650,7 @@ const AnalyticsTab: React.FC<{ platform: string; sku: string }> = ({ platform, s
                   contentStyle={{ background: "white", border: "1px solid hsl(220,15%,88%)", borderRadius: 8, fontSize: 11 }}
                   formatter={(value: number, name: string) => [`#${value}`, name]}
                 />
-                <Scatter data={scatterWeekly} fill="hsl(270,60%,42%)" />
+                <Scatter data={scatterWeekly} fill="hsl(var(--primary))" />
                 <Line
                   data={trendLine}
                   type="linear"
@@ -710,7 +710,7 @@ const AnalyticsTab: React.FC<{ platform: string; sku: string }> = ({ platform, s
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {[
             { key: "conservative", label: "Conservative", color: "hsl(195,70%,45%)", desc: "Lower risk, slower climb", val: required.conservative },
-            { key: "base", label: "Base", color: "hsl(270,60%,42%)", desc: "Most likely required volume", val: required.base },
+            { key: "base", label: "Base", color: "hsl(var(--primary))", desc: "Most likely required volume", val: required.base },
             { key: "aggressive", label: "Aggressive", color: "hsl(140,60%,42%)", desc: "Faster climb, higher spend", val: required.aggressive },
           ].map((s, i) => (
             <div
@@ -743,7 +743,7 @@ const AnalyticsTab: React.FC<{ platform: string; sku: string }> = ({ platform, s
             const bands = [
               { key: "conservative", label: "Conservative", color: "hsl(195,70%,45%)", val: Math.round(15 * inverseFactor) },
               { key: "base", label: "Base", color: "hsl(140,60%,42%)", val: Math.round(28 * inverseFactor) },
-              { key: "aggressive", label: "Aggressive", color: "hsl(270,60%,42%)", val: Math.round(42 * inverseFactor) },
+              { key: "aggressive", label: "Aggressive", color: "hsl(var(--primary))", val: Math.round(42 * inverseFactor) },
             ];
             return (
               <div

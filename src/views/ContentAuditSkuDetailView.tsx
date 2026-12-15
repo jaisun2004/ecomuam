@@ -170,7 +170,7 @@ const ContentAuditSkuDetailView: React.FC<ContentAuditSkuDetailViewProps> = ({ s
             <XAxis dataKey="day" tick={{ fontSize: 9, fontFamily: "var(--font-mono)", fill: "hsl(220,10%,46%)" }} axisLine={false} tickLine={false} interval={4} />
             <YAxis domain={[0, 100]} tick={{ fontSize: 9, fontFamily: "var(--font-mono)", fill: "hsl(220,10%,46%)" }} axisLine={false} tickLine={false} />
             <RTooltip contentStyle={{ background: "hsl(0,0%,100%)", border: "1px solid hsl(220,13%,91%)", borderRadius: 12, fontSize: 13 }} />
-            <Line type="monotone" dataKey="yours" stroke="#A78BFA" strokeWidth={2} dot={false} name="Your score" />
+            <Line type="monotone" dataKey="yours" stroke="hsl(var(--primary))" strokeWidth={2} dot={false} name="Your score" />
             {isComparing && <Line type="monotone" dataKey="competitor" stroke="#FF5C5C" strokeWidth={1.5} strokeDasharray="5 5" dot={false} name={competitor} />}
           </LineChart>
         </ResponsiveContainer>
@@ -261,7 +261,7 @@ const ContentAuditSkuDetailView: React.FC<ContentAuditSkuDetailViewProps> = ({ s
           Appearing in top 10 on {searchKeywordsMock.filter(k => k.yourRank <= 10).length} of {searchKeywordsMock.length} key keywords = {sku.searchListing}/20
         </p>
         <button onClick={() => g.navigateWithContext("campaigns", "campaign-digest", { type: "search-listing", params: { sku: sku.id, keywords: searchKeywordsMock.map(k => k.kw).join(",") } })}
-          className="px-3 py-1.5 rounded-lg text-[11px] font-medium text-white" style={{ backgroundColor: "#A78BFA" }}>
+          className="px-3 py-1.5 rounded-lg text-[11px] font-medium text-white" style={{ backgroundColor: "hsl(var(--primary))" }}>
           Boost keyword bids →
         </button>
       </div>
@@ -350,7 +350,7 @@ const ContentAuditSkuDetailView: React.FC<ContentAuditSkuDetailViewProps> = ({ s
           type: "content-audit",
           params: { sku: sku.id, score: String(overall), issues: weakDims.join(",") }
         })}
-          className="px-3 py-1.5 rounded-lg text-[11px] font-medium text-white" style={{ backgroundColor: "#A78BFA" }}>
+          className="px-3 py-1.5 rounded-lg text-[11px] font-medium text-white" style={{ backgroundColor: "hsl(var(--primary))" }}>
           View in Campaign Manager →
         </button>
       </div>

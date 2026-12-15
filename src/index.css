@@ -4,25 +4,25 @@
 
 @layer base {
   :root {
-    --background: 0 0% 98%;
-    --foreground: 220 20% 15%;
+    --background: 220 27% 98%;
+    --foreground: 216 28% 10%;
 
     --card: 0 0% 100%;
-    --card-foreground: 220 20% 15%;
+    --card-foreground: 216 28% 10%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 20% 15%;
+    --popover-foreground: 216 28% 10%;
 
-    --primary: 270 60% 42%;
+    --primary: 272 100% 31%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 270 20% 95%;
-    --secondary-foreground: 270 40% 30%;
+    --secondary: 272 40% 96%;
+    --secondary-foreground: 272 100% 27%;
 
-    --muted: 220 14% 96%;
-    --muted-foreground: 220 10% 46%;
+    --muted: 220 20% 96%;
+    --muted-foreground: 218 9% 42%;
 
-    --accent: 270 60% 42%;
+    --accent: 296 100% 34%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 72% 51%;
@@ -34,27 +34,27 @@
     --warning: 38 92% 50%;
     --warning-foreground: 0 0% 100%;
 
-    --info: 270 60% 42%;
+    --info: 272 100% 31%;
     --info-foreground: 0 0% 100%;
 
-    --border: 220 13% 91%;
-    --border-visible: 220 13% 85%;
-    --input: 220 13% 91%;
-    --ring: 270 60% 42%;
+    --border: 214 14% 90%;
+    --border-visible: 214 14% 84%;
+    --input: 214 14% 90%;
+    --ring: 272 100% 31%;
 
     --radius: 0.75rem;
 
     --surface-1: 0 0% 100%;
-    --surface-2: 220 14% 96%;
-    --surface-3: 220 13% 91%;
+    --surface-2: 220 20% 96%;
+    --surface-3: 214 14% 91%;
 
-    --text-primary: 220 20% 15%;
-    --text-muted: 220 10% 46%;
-    --text-muted2: 220 12% 58%;
+    --text-primary: 216 28% 10%;
+    --text-muted: 218 9% 42%;
+    --text-muted2: 218 9% 55%;
 
-    --accent-blue: 270 60% 42%;
-    --accent-blue2: 270 70% 55%;
-    --accent-glow: 270 60% 42% / 0.15;
+    --accent-blue: 272 100% 31%;
+    --accent-blue2: 296 100% 34%;
+    --accent-glow: 272 100% 31% / 0.15;
 
     --sw-green: 152 60% 38%;
     --sw-green-dim: 152 60% 38% / 0.12;
@@ -62,8 +62,8 @@
     --sw-red-dim: 0 72% 51% / 0.10;
     --sw-amber: 38 92% 50%;
     --sw-amber-dim: 38 92% 50% / 0.12;
-    --sw-purple: 270 60% 50%;
-    --sw-purple-dim: 270 60% 50% / 0.12;
+    --sw-purple: 272 100% 31%;
+    --sw-purple-dim: 272 100% 31% / 0.10;
     --sw-cyan: 187 80% 38%;
     --sw-cyan-dim: 187 80% 38% / 0.12;
 
@@ -74,19 +74,23 @@
     --instamart: 25 97% 55%;
     --instagram: 340 75% 55%;
 
-    --sidebar-background: 270 55% 28%;
+    --sidebar-background: 272 100% 31%;
     --sidebar-foreground: 0 0% 100%;
     --sidebar-primary: 0 0% 100%;
-    --sidebar-primary-foreground: 270 55% 28%;
-    --sidebar-accent: 270 40% 35%;
+    --sidebar-primary-foreground: 272 100% 31%;
+    --sidebar-accent: 296 100% 34%;
     --sidebar-accent-foreground: 0 0% 100%;
     --sidebar-border: 0 0% 100% / 0.12;
     --sidebar-ring: 0 0% 100%;
-    --sidebar-muted: 0 0% 100% / 0.55;
+    --sidebar-muted: 0 0% 100% / 0.7;
 
-    --font-display: 'Syne', sans-serif;
-    --font-body: 'DM Sans', sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
+    /* Shared mFilterIt suite tokens (mScanit / mPulse) */
+    --sidebar-background-end: 272 100% 27%;
+    --font-label: 'JetBrains Mono', monospace;
+
+    --font-display: 'Inter', system-ui, sans-serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+    --font-mono: 'Inter', system-ui, sans-serif;
   }
 }
 
@@ -102,6 +106,7 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
+    letter-spacing: -0.01em;
   }
 }
 
@@ -112,8 +117,16 @@
   .font-body {
     font-family: var(--font-body);
   }
+  /* Numbers and data use the suite's sans font with aligned digits, as in mScanit. */
   .font-mono {
     font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  .font-label {
+    font-family: var(--font-label);
+  }
+  .bg-sidebar-gradient {
+    background-image: linear-gradient(180deg, hsl(var(--sidebar-background)), hsl(var(--sidebar-background-end)));
   }
   .bg-surface-1 {
     background-color: hsl(var(--surface-1));

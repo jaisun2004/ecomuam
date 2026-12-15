@@ -149,14 +149,14 @@ const BlockedActionsChips: React.FC<{ actions: ActionPrimitive[] }> = ({ actions
   const groupColors: Record<string, string> = {
     "Campaign state": "rgba(79,127,255,0.15)",
     Budget: "rgba(245,166,35,0.15)",
-    Bid: "rgba(167,139,250,0.15)",
+    Bid: "hsl(var(--primary) / 0.15)",
     Keywords: "rgba(46,207,142,0.15)",
     Products: "rgba(255,92,92,0.15)",
   };
   const groupTextColors: Record<string, string> = {
     "Campaign state": "#4F7FFF",
     Budget: "#F5A623",
-    Bid: "#A78BFA",
+    Bid: "hsl(var(--primary))",
     Keywords: "#2ECF8E",
     Products: "#FF5C5C",
   };
@@ -668,7 +668,7 @@ const GuardrailsView: React.FC = () => {
                         <button
                           onClick={() => { g.updateHardStop(rule.id, { enabled: !rule.enabled }); cardA.flash(); }}
                           className="w-10 h-5 rounded-full relative transition-colors"
-                          style={{ backgroundColor: rule.enabled ? "hsl(270,60%,42%)" : "hsl(220,13%,85%)" }}
+                          style={{ backgroundColor: rule.enabled ? "hsl(var(--primary))" : "hsl(220,13%,85%)" }}
                         >
                           <div className="absolute top-0.5 w-4 h-4 rounded-full bg-white transition-all"
                             style={{ left: rule.enabled ? "22px" : "2px" }} />
@@ -794,7 +794,7 @@ const GuardrailsView: React.FC = () => {
                       <button
                         onClick={() => { g.updateStrategicLock(lock.id, { enabled: !lock.enabled }); cardB.flash(); }}
                         className="w-10 h-5 rounded-full relative transition-colors"
-                        style={{ backgroundColor: lock.enabled ? "hsl(270,60%,42%)" : "hsl(220,13%,85%)" }}
+                        style={{ backgroundColor: lock.enabled ? "hsl(var(--primary))" : "hsl(220,13%,85%)" }}
                       >
                         <div className="absolute top-0.5 w-4 h-4 rounded-full bg-white transition-all"
                           style={{ left: lock.enabled ? "22px" : "2px" }} />
@@ -904,7 +904,7 @@ const GuardrailsView: React.FC = () => {
       </div>
 
       {/* Card E — Velocity Limits */}
-      <div className="rounded-xl border border-subtle bg-surface-1 overflow-hidden" style={{ borderLeft: "3px solid #A78BFA" }}>
+      <div className="rounded-xl border border-subtle bg-surface-1 overflow-hidden" style={{ borderLeft: "3px solid hsl(var(--primary))" }}>
         <div className="p-5">
           <div className="flex items-center justify-between mb-1">
             <h2 className="text-sm font-medium text-foreground">Change velocity limits</h2>

@@ -62,7 +62,7 @@ const phaseConfig: Record<PhaseId, { label: string; pct: number; color: string }
   optimise: { label: "Optimise", pct: 20, color: "#F5A623" },
 };
 
-const statusChipColor: Record<CardStatus, string> = { "Auto-configured": "#2ECF8E", "Content gap": "#F5A623", "Shelf gap": "#FF5C5C", "Conditional": "#A78BFA" };
+const statusChipColor: Record<CardStatus, string> = { "Auto-configured": "#2ECF8E", "Content gap": "#F5A623", "Shelf gap": "#FF5C5C", "Conditional": "hsl(var(--primary))" };
 const goalTypes: GoalType[] = ["Increase ROAS", "Increase Market Share", "Increase Availability", "Increase SoS", "Increase Content Score"];
 
 const ruleMetrics = ["ROAS", "CTR", "CPC", "Impressions", "Clicks", "Spend", "Availability", "Content Score", "SoS %", "Conversion Rate"];

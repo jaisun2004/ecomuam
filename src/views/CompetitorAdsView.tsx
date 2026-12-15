@@ -369,7 +369,7 @@ const CompetitorAdsView: React.FC = () => {
               <h3 className="text-sm font-medium text-foreground mb-1">Recoverable with Defence</h3>
               <p className="font-mono text-2xl font-bold text-sw-green mt-2">12%</p>
               <p className="text-[10px] text-muted-foreground mt-1">Estimated impression share recovery if defence campaigns are activated</p>
-              <button onClick={() => g.navigateTo("campaigns", "defense-insight")} className="mt-2 px-3 py-1.5 rounded-lg text-[11px] font-medium text-white" style={{ backgroundColor: "#A78BFA" }}>
+              <button onClick={() => g.navigateTo("campaigns", "defense-insight")} className="mt-2 px-3 py-1.5 rounded-lg text-[11px] font-medium text-white" style={{ backgroundColor: "hsl(var(--primary))" }}>
                 Activate defence →
               </button>
             </div>

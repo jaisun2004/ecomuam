@@ -356,7 +356,7 @@ const DiscoveryView: React.FC = () => {
                 </div>
                 <span className="text-[9px] text-muted-foreground">{p.firstDetected}</span>
                 <span className={`font-mono text-[9px] px-1.5 py-0.5 rounded-full ${p.severity === "High" ? "bg-sw-red/15 text-sw-red" : p.severity === "Medium" ? "bg-sw-amber/15 text-sw-amber" : "bg-surface-3 text-muted-foreground"}`}>{p.severity}</span>
-                <button onClick={() => g.navigateWithContext("campaigns", "defense-insight", { type: "defense", params: { keyword: p.keyword, competitor: p.competitor } })} className="px-2 py-1 rounded-lg text-[10px] font-medium text-white flex-shrink-0" style={{ backgroundColor: "#A78BFA" }}>
+                <button onClick={() => g.navigateWithContext("campaigns", "defense-insight", { type: "defense", params: { keyword: p.keyword, competitor: p.competitor } })} className="px-2 py-1 rounded-lg text-[10px] font-medium text-white flex-shrink-0" style={{ backgroundColor: "hsl(var(--primary))" }}>
                   Defend →
                 </button>
               </div>
@@ -433,7 +433,7 @@ const DiscoveryView: React.FC = () => {
                 <XAxis dataKey="day" tick={{ fontSize: 9, fontFamily: "var(--font-mono)", fill: "hsl(220,10%,46%)" }} axisLine={false} tickLine={false} interval={4} />
                 <YAxis tick={{ fontSize: 9, fontFamily: "var(--font-mono)", fill: "hsl(220,10%,46%)" }} axisLine={false} tickLine={false} />
                 <RTooltip contentStyle={{ background: "hsl(0,0%,100%)", border: "1px solid hsl(220,13%,91%)", borderRadius: 12, fontSize: 13 }} />
-                <Line type="monotone" dataKey="you" stroke="#A78BFA" strokeWidth={2} dot={false} name="You" />
+                <Line type="monotone" dataKey="you" stroke="hsl(var(--primary))" strokeWidth={2} dot={false} name="You" />
                 <Line type="monotone" dataKey="rival1" stroke="#FF5C5C" strokeWidth={2} dot={false} name="Britannia" />
                 <Line type="monotone" dataKey="rival2" stroke="#FF8A80" strokeWidth={2} dot={false} name="Britannia" />
                 <Line type="monotone" dataKey="rival3" stroke="#FFAB91" strokeWidth={2} dot={false} name="Unibic" />
@@ -441,7 +441,7 @@ const DiscoveryView: React.FC = () => {
               </LineChart>
             </ResponsiveContainer>
             <div className="flex items-center gap-4 mt-2 text-[10px] text-muted-foreground">
-              <span className="flex items-center gap-1"><span className="w-3 h-1.5 rounded-full" style={{ backgroundColor: "#A78BFA" }} /> You</span>
+              <span className="flex items-center gap-1"><span className="w-3 h-1.5 rounded-full" style={{ backgroundColor: "hsl(var(--primary))" }} /> You</span>
               <span className="flex items-center gap-1"><span className="w-3 h-1.5 rounded-full" style={{ backgroundColor: "#FF5C5C" }} /> Britannia</span>
               <span className="flex items-center gap-1"><span className="w-3 h-1.5 rounded-full" style={{ backgroundColor: "#FF8A80" }} /> Britannia</span>
               <span className="flex items-center gap-1"><span className="w-3 h-1.5 rounded-full bg-surface-3" /> Category Avg</span>
