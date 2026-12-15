@@ -1,7 +1,7 @@
 import { useState, useCallback, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import Sidebar from "@/components/Sidebar";
+import Sidebar, { SIDEBAR_WIDTH } from "@/components/Sidebar";
 import Topbar from "@/components/Topbar";
 import CentralCockpitView from "@/views/CentralCockpitView";
 import CampaignView from "@/views/CampaignView";
@@ -75,7 +75,6 @@ const IndexInner = () => {
   const location = useLocation();
   const requestedActive = (location.state as { active?: string } | null)?.active;
   const [active, setActive] = useState(requestedActive && views[requestedActive] ? requestedActive : "cockpit");
-  const [sidebarExpanded, setSidebarExpanded] = useState(false);
   const [scrollTarget, setScrollTarget] = useState<string | null>(null);
   const g = useGuardrails();
 
@@ -109,7 +108,6 @@ const IndexInner = () => {
   const isSkuDetail = active === "contentaudit" && g.contextFilter?.type === "sku-detail";
 
   const View = views[active] || CentralCockpitView;
-  const sidebarWidth = sidebarExpanded ? 220 : 68;
 
   return (
     <div className="min-h-screen bg-background">
@@ -119,13 +117,8 @@ const IndexInner = () => {
           g.setContextFilter(null);
           setActive(screen);
         }}
-        expanded={sidebarExpanded}
-        onToggleExpand={() => setSidebarExpanded(!sidebarExpanded)}
       />
-      <div
-        className="transition-all duration-300 ease-in-out"
-        style={{ marginLeft: sidebarWidth }}
-      >
+      <div style={{ marginLeft: SIDEBAR_WIDTH }}>
         <Topbar active={active} onChange={setActive} />
         <main className="p-7">
           {isSkuDetail ? (

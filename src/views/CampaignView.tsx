@@ -10,6 +10,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogD
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
+import CampaignManageWorkspace from "@/views/campaign-manage/CampaignManageWorkspace";
 
 const bidProductsByKeyword: Record<string, { sku: string; title: string; rank: number; roas: number }[]> = {
   "butter biscuits online": [
@@ -1254,15 +1255,15 @@ const CampaignView: React.FC = () => {
               {pendingCount} pending
             </span>
             <button
-              onClick={() => { showUndoToast("All safe actions approved"); }}
+              onClick={() => { showUndoToast("All safe actions saved"); }}
               className="px-3 py-1.5 rounded-lg text-[11px] font-medium text-white" style={{ backgroundColor: "#A78BFA" }}
             >
-              Approve all safe
+              Save all safe
             </button>
           </div>
         </div>
 
-        {/* Batch approve bar */}
+        {/* Batch save bar */}
         {selectedCount > 0 && (
           <div className="px-4 py-2 border-b border-subtle flex items-center gap-3" style={{ backgroundColor: "rgba(167,139,250,0.05)" }}>
             <span className="text-xs text-foreground">{selectedCount} actions selected</span>
@@ -1357,6 +1358,8 @@ const CampaignView: React.FC = () => {
           <FileText size={14} /> Campaign Reports
         </button>
       </div>
+
+      <CampaignManageWorkspace />
 
       {/* ── DAY PARTING SECTION ── */}
       {showDayParting && (

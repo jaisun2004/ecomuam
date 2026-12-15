@@ -1,6 +1,5 @@
-import React, { useState } from "react";
-import { LayoutGrid, ShoppingCart, Search, BarChart2, Radio, User, Package, DollarSign, Eye, Zap, CalendarDays, FileText, Target, Tv, ChevronLeft, ChevronRight, PanelLeftClose, PanelLeft, Shield, Gauge, PieChart, FileCheck, Settings, Database, LayoutList, MapPin, Lightbulb, KeyRound, ClipboardCheck, Trophy, Sparkles, ScrollText, ClipboardList, Image as ImageIcon, ShieldCheck, TrendingUp } from "lucide-react";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import React from "react";
+import { LayoutGrid, ShoppingCart, Search, BarChart2, Radio, User, Package, DollarSign, Eye, Zap, CalendarDays, FileText, Target, Tv, Shield, Gauge, PieChart, FileCheck, Settings, Database, LayoutList, MapPin, Lightbulb, KeyRound, ClipboardCheck, Trophy, Sparkles, ScrollText, ClipboardList, Image as ImageIcon, ShieldCheck, TrendingUp } from "lucide-react";
 import mfilteritLogo from "@/assets/mfilterit-logo.png.asset.json";
 
 
@@ -58,143 +57,78 @@ const navSections = [
   },
 ];
 
+/** The sidebar is always fully open: one fixed width on every screen, no collapse. */
+export const SIDEBAR_WIDTH = 220;
+
 interface SidebarProps {
   active: string;
   onChange: (id: string) => void;
-  expanded: boolean;
-  onToggleExpand: () => void;
 }
 
-const Sidebar: React.FC<SidebarProps> = ({ active, onChange, expanded, onToggleExpand }) => {
+const Sidebar: React.FC<SidebarProps> = ({ active, onChange }) => {
   const renderItem = (item: typeof cockpitItem, isCockpit = false) => {
     const Icon = item.icon;
     const isActive = active === item.id;
-
-    if (expanded) {
-      return (
-        <button
-          key={item.id}
-          onClick={() => onChange(item.id)}
-          className={`relative flex items-center gap-3 px-3 py-2 rounded-xl transition-all duration-200 flex-shrink-0 text-left ${
-            isActive
-              ? "bg-white/20 text-white"
-              : "text-white/60 hover:bg-white/10 hover:text-white"
-          }`}
-        >
-          <Icon size={16} className="flex-shrink-0" />
-          <span className={`text-[12px] font-medium truncate ${isCockpit && !isActive ? "text-white/80" : ""}`}>{item.label}</span>
-          {item.notify && (
-            <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-destructive" />
-          )}
-        </button>
-      );
-    }
-
     return (
-      <Tooltip key={item.id}>
-        <TooltipTrigger asChild>
-          <button
-            onClick={() => onChange(item.id)}
-            className={`relative w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-200 flex-shrink-0 ${
-              isActive
-                ? "bg-white/20 text-white"
-                : "text-white/60 hover:bg-white/10 hover:text-white"
-            }`}
-          >
-            <Icon size={18} />
-            {item.notify && (
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-destructive" />
-            )}
-          </button>
-        </TooltipTrigger>
-        <TooltipContent side="right" className="bg-popover text-popover-foreground border text-xs">
-          {item.label}
-        </TooltipContent>
-      </Tooltip>
+      <button
+        key={item.id}
+        onClick={() => onChange(item.id)}
+        title={item.label}
+        aria-label={item.label}
+        className={`relative flex items-center gap-3 px-3 py-2 rounded-xl transition-colors duration-200 flex-shrink-0 text-left ${
+          isActive ? "bg-white/20 text-white" : "text-white/60 hover:bg-white/10 hover:text-white"
+        }`}
+      >
+        <Icon size={16} className="flex-shrink-0" />
+        <span className={`text-[12px] font-medium truncate ${isCockpit && !isActive ? "text-white/80" : ""}`}>{item.label}</span>
+        {item.notify && <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-destructive" />}
+      </button>
     );
   };
 
   return (
     <div
-      className={`fixed left-0 top-0 bottom-0 bg-sidebar border-r border-sidebar-border flex flex-col py-4 z-50 overflow-y-auto overflow-x-hidden transition-all duration-300 ease-in-out ${
-        expanded ? "w-[220px]" : "w-[68px]"
-      }`}
+      className="fixed left-0 top-0 bottom-0 bg-sidebar border-r border-sidebar-border flex flex-col py-4 z-50 overflow-y-auto overflow-x-hidden"
+      style={{ width: SIDEBAR_WIDTH }}
     >
-      <div className={`flex items-center mb-4 flex-shrink-0 ${expanded ? "px-4 justify-between" : "justify-center"}`}>
+      <div className="flex items-center mb-4 flex-shrink-0 px-4">
         <div
-          className={`rounded-xl bg-white flex items-center justify-center cursor-pointer flex-shrink-0 overflow-hidden ${expanded ? "h-11 px-2 flex-1 mr-2" : "w-10 h-10 p-1"}`}
+          className="rounded-xl bg-white flex items-center justify-center cursor-pointer flex-shrink-0 overflow-hidden h-11 px-2 flex-1"
           onClick={() => onChange("cockpit")}
         >
-          <img
-            src={mfilteritLogo.url}
-            alt="mFilterIt"
-            className={expanded ? "h-9 w-full object-contain" : "w-full h-full object-contain object-center"}
-          />
+          <img src={mfilteritLogo.url} alt="mFilterIt" className="h-9 w-full object-contain" />
         </div>
-
-        <button
-          onClick={onToggleExpand}
-          className={`p-1.5 rounded-lg text-white/60 hover:bg-white/10 hover:text-white transition-all flex-shrink-0 ${
-            expanded ? "" : "mt-2"
-          }`}
-        >
-          {expanded ? <PanelLeftClose size={16} /> : <PanelLeft size={16} />}
-        </button>
       </div>
 
-      <div className={`flex-1 flex flex-col gap-0.5 ${expanded ? "px-3" : "items-center"}`}>
+      <div className="flex-1 flex flex-col gap-0.5 px-3">
         {renderItem(cockpitItem, true)}
-        <div className={`h-px bg-white/10 flex-shrink-0 ${expanded ? "my-2" : "w-8 my-0.5"}`} />
+        <div className="h-px bg-white/10 flex-shrink-0 my-2" />
 
         {navSections.map((section, si) => (
           <React.Fragment key={section.label}>
-            {si > 0 && (
-              <div className={`h-px bg-white/10 flex-shrink-0 ${expanded ? "my-2" : "w-8 my-0.5"}`} />
-            )}
-            {expanded && (
-              <p className="text-[10px] font-mono text-white/40 tracking-widest uppercase px-2 py-1.5 flex-shrink-0">
-                {section.label}
-              </p>
-            )}
+            {si > 0 && <div className="h-px bg-white/10 flex-shrink-0 my-2" />}
+            <p className="text-[10px] font-mono text-white/40 tracking-widest uppercase px-2 py-1.5 flex-shrink-0">
+              {section.label}
+            </p>
             {section.items.map((item) => renderItem(item))}
           </React.Fragment>
         ))}
       </div>
 
-      {expanded ? (
-        <div className="px-3 pt-2 flex-shrink-0">
-          <div className="h-px bg-white/10 mb-2" />
-          <button
-            onClick={() => onChange("account")}
-            className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl transition-all duration-200 ${
-              active === "account"
-                ? "bg-white/20 text-white"
-                : "text-white/60 hover:bg-white/10 hover:text-white"
-            }`}
-          >
-            <User size={16} />
-            <span className="text-[12px] font-medium">Account</span>
-          </button>
-        </div>
-      ) : (
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <button
-              onClick={() => onChange("account")}
-              className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-200 flex-shrink-0 self-center ${
-                active === "account"
-                  ? "bg-white/20 text-white"
-                  : "text-white/60 hover:bg-white/10 hover:text-white"
-              }`}
-            >
-              <User size={18} />
-            </button>
-          </TooltipTrigger>
-          <TooltipContent side="right" className="bg-surface-3 text-foreground border-border-visible text-xs">
-            Account
-          </TooltipContent>
-        </Tooltip>
-      )}
+      <div className="px-3 pt-2 flex-shrink-0">
+        <div className="h-px bg-white/10 mb-2" />
+        <button
+          onClick={() => onChange("account")}
+          title="Account"
+          aria-label="Account"
+          className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl transition-colors duration-200 ${
+            active === "account" ? "bg-white/20 text-white" : "text-white/60 hover:bg-white/10 hover:text-white"
+          }`}
+        >
+          <User size={16} />
+          <span className="text-[12px] font-medium">Account</span>
+        </button>
+      </div>
     </div>
   );
 };
